@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hören – InFusion</title>
+<meta name="description" content="InFusion spielt Jazz-Rock-Fusion: Klassiker der Fusion-Ära und eigene Kompositionen.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub">
+<div class="wrap">
+<p class="logo"><a href="index.html">InFusion</a></p><nav class="menu" aria-label="Hauptnavigation"><a class="home" href="index.html">← Start</a><a href="band.html">Die Band</a><a href="sehen.html">Sehen</a><a href="hoeren.html" aria-current="page">Hören</a><a href="kontakt.html">Kontaktieren</a></nav>
+<main>
+<h1 class="page">Hören</h1>
+<div class="tracks">
+  <div class="track">
+    <h2>Demo Compilation 1 (Mix)</h2>
+    <audio id="demo" controls preload="none" src="audio/infusion-demo-compilation.mp3">Ihr Browser unterstützt keinen Audioplayer. <a href="audio/infusion-demo-compilation.mp3">Datei direkt öffnen</a>.</audio>
+    <p>Vier Interpretationen und eine Eigenkomposition, Länge ca. 11 Minuten. Ein Klick auf einen Titel springt direkt zur Stelle.</p>
+    <ol class="tl">
+      <li><button type="button" data-t="0"><span class="t">0:00</span><span class="n">Matt’s Funk</span><span class="o">Jimmy Herring Band</span></button></li>
+      <li><button type="button" data-t="94"><span class="t">1:34</span><span class="n">Red Baron</span><span class="o">Billy Cobham</span></button></li>
+      <li><button type="button" data-t="160"><span class="t">2:40</span><span class="n">Freedom</span><span class="o">Robben Ford</span></button></li>
+      <li><button type="button" data-t="292"><span class="t">4:52</span><span class="n">Generation X</span><span class="o">Eigenkomposition von Wolfgang Gmal</span></button></li>
+      <li><button type="button" data-t="386"><span class="t">6:26</span><span class="n">Going Home</span><span class="o">Russ Ferrante</span></button></li>
+    </ol>
+  </div>
+</div>
+</main>
+<footer><a href="impressum.html">Impressum</a></footer>
+</div>
+<script>
+(function(){
+  var a=document.getElementById('demo');
+  if(!a)return;
+  var b=[].slice.call(document.querySelectorAll('.tl button'));
+  function go(t){
+    function st(){a.currentTime=t;a.play();}
+    if(a.readyState>=1){st();}else{a.addEventListener('loadedmetadata',st,{once:true});a.load();}
+  }
+  b.forEach(function(x){x.addEventListener('click',function(){go(+x.dataset.t);});});
+  a.addEventListener('timeupdate',function(){
+    var cur=-1;
+    b.forEach(function(x,i){if(a.currentTime>=+x.dataset.t)cur=i;});
+    b.forEach(function(x,i){if(i===cur&&!a.paused){x.setAttribute('aria-current','true');}else{x.removeAttribute('aria-current');}});
+  });
+})();
+</script>
+</body>
+</html>
